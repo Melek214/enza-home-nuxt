@@ -3,4 +3,8 @@ export interface Product {
   name: string
   price: number
   categoryId: string
+  description?: string
+  active?: boolean
+  image?: string
+  stock?: number
 }
