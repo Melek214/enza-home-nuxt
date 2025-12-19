@@ -1,8 +1,12 @@
 import { defineStore } from 'pinia'
-import { collection, getDocs, addDoc, type Firestore } from 'firebase/firestore'
+import {
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  doc,
+} from 'firebase/firestore'
 import type { Product } from '~/types/Product'
-import { doc, getDoc } from 'firebase/firestore'
-
 
 export const useProductStore = defineStore('product', {
   state: () => ({
@@ -11,40 +15,56 @@ export const useProductStore = defineStore('product', {
   }),
 
   actions: {
+    // 🔹 TÜM ÜRÜNLERİ ÇEK
     async fetchProducts() {
       this.loading = true
-      console.log("Veri çekme işlemi başladı...") // Konsoldan takip etmek için
-
-      
-
       try {
         const { $db } = useNuxtApp()
-        if (!$db) {
-          console.error('Firestore db yok')
-          return
-        }
-        // $db as any diyerek TypeScript hatasını engelliyoruz
-        const snap = await getDocs(collection($db, 'products'))
+        if (!$db) throw new Error('Firestore bağlantısı yok')
 
-        this.products = snap.docs.map(d => ({
+        const snap = await getDocs(collection($db, 'products'))
+        this.products = snap.docs.map((d) => ({
           id: d.id,
           ...(d.data() as Omit<Product, 'id'>),
         }))
-      } catch (err) {
-        console.error('Ürün çekme hatası:', err)
+      } catch (error) {
+        console.error('Ürünler çekilemedi:', error)
       } finally {
         this.loading = false
       }
     },
 
+    // 🔹 ÜRÜN EKLE (WRITE)
     async addProduct(product: Omit<Product, 'id'>) {
       const { $db } = useNuxtApp()
-      if (!$db) return
+      if (!$db) throw new Error('Firestore bağlantısı yok')
 
-      await addDoc(collection($db, 'products'), product)
+      const docRef = await addDoc(collection($db, 'products'), product)
+
+      // local state güncelle
+      this.products.push({
+        id: docRef.id,
+        ...product,
+      })
     },
-      getProductById(id: string) {
-      return this.products.find(p => p.id === id)
+
+    // 🔹 ÜRÜN GÜNCELLE (UPDATE)
+    async updateProduct(product: Product) {
+      const { $db } = useNuxtApp()
+      if (!$db) throw new Error('Firestore bağlantısı yok')
+
+      const { id, ...data } = product
+      await updateDoc(doc($db, 'products', id), data)
+
+      const index = this.products.findIndex((p) => p.id === id)
+      if (index !== -1) {
+        this.products[index] = product
       }
+    },
+
+    // 🔹 ID’YE GÖRE ÜRÜN (LOCAL)
+    getProductById(id: string) {
+      return this.products.find((p) => p.id === id)
+    },
   },
 })

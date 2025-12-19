@@ -42,7 +42,7 @@ onMounted(async () => {
     <ul v-else>
       <li v-for="p in filteredProducts" :key="p.id">
         <NuxtLink 
-          :to="`/products/${p.id}`"
+          :to="{ name: 'products-id', params: { id: p.id } }"
           style="display: inline-block; pointer-events: auto; color: #fff;"
         >
           {{ p.name }} - {{ p.price }} ₺

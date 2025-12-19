@@ -3,13 +3,17 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from '#imports'
 import { doc, getDoc } from 'firebase/firestore'
 import type { Product } from '~/types/Product'
+import { useCartStore } from '../../stores/useCartStore'
 
-definePageMeta({ ssr: false , name: 'products-id' })
+
+definePageMeta({ ssr: false})
 
 const route = useRoute()
 const product = ref<Product | null>(null)
 const loading = ref(false)
 const error = ref<string | null>(null)
+const cartStore = useCartStore()
+
 
 onMounted(async () => {
   loading.value = true
@@ -18,6 +22,7 @@ onMounted(async () => {
     if (!$db) throw new Error('Firestore bağlantısı yok')
 
     const productId = String(route.params.id)
+    console.log('Route ID:', productId)
     const snap = await getDoc(doc($db, 'products', productId))
 
     if (!snap.exists()) throw new Error('Ürün bulunamadı')
@@ -62,8 +67,12 @@ onMounted(async () => {
         <b>Stok:</b> {{ product.stock }}
       </p>
 
-      <button style="margin-top: 16px">
-        Sepete Ekle (şimdilik pasif)
+      <button 
+        style="margin-top: 16px"
+        :disabled="product.stock === 0"
+        @click="product && cartStore.addToCart(product)"     
+      >
+        Sepete Ekle 
       </button>
     </div>
   </div>
