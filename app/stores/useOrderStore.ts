@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { collection, addDoc, type Firestore } from 'firebase/firestore'
-import type { Order } from '../../types/Order'
+import type { Order } from '@/types/Order'
 
 export const useOrderStore = defineStore('order', {
   actions: {

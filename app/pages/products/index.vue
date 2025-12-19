@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { useProductStore } from '../../stores/useProductStore'
+import { useProductStore } from '@/stores/useProductStore'
 
 definePageMeta({ ssr: false })
 

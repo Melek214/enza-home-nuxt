@@ -3,8 +3,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "~/*": ["./*"],
-      "@/*": ["./*"],
+      "~/*": ["./app/*"],
+      "@/*": ["./app/*"],
       "#app": ["./node_modules/nuxt/dist/app"],
       "#head": ["./node_modules/nuxt/dist/head"],
       "#imports": ["./.nuxt/imports"]

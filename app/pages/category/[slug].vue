@@ -4,7 +4,7 @@ definePageMeta({
 })
 import { computed, onMounted } from 'vue'
 import { useRoute } from '#imports'
-import { useProductStore } from '../../stores/useProductStore'
+import { useProductStore } from '@/stores/useProductStore'
 
 const route = useRoute()
 const productStore = useProductStore()
@@ -42,7 +42,7 @@ onMounted(async () => {
     <ul v-else>
       <li v-for="p in filteredProducts" :key="p.id">
         <NuxtLink 
-          :to="{ name: 'products-id', params: { id: p.id } }"
+          :to="`/products/${p.id}`"
           style="display: inline-block; pointer-events: auto; color: #fff;"
         >
           {{ p.name }} - {{ p.price }} ₺

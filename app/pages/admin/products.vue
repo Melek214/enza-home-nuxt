@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useProductStore } from '../../stores/useProductStore'
-import type { Product } from '~/types/Product'
+import { useProductStore } from '@/stores/useProductStore'
+import type { Product } from '@/types/Product'
 
 definePageMeta({ ssr: false })
 

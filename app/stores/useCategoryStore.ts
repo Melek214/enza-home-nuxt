@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { collection, getDocs } from 'firebase/firestore'
-import type { Category } from '~/types/Category'
+import type { Category } from '@/types/Category'
 
 export const useCategoryStore = defineStore('category', {
   state: () => ({

@@ -1,36 +1,36 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute } from '#imports'
-import { doc, getDoc } from 'firebase/firestore'
-import type { Product } from '~/types/Product'
-import { useCartStore } from '../../stores/useCartStore'
+import type { Product } from '@/types/Product'
+import { useProductStore } from '@/stores/useProductStore'
+import { useCartStore } from '@/stores/useCartStore'
 
-
-definePageMeta({ ssr: false})
+definePageMeta({ ssr: false })
 
 const route = useRoute()
-const product = ref<Product | null>(null)
-const loading = ref(false)
-const error = ref<string | null>(null)
+const productStore = useProductStore()
 const cartStore = useCartStore()
 
+const product = ref<Product | null>(null)
+const loading = ref(true)
+const error = ref<string | null>(null)
 
 onMounted(async () => {
-  loading.value = true
   try {
-    const { $db } = useNuxtApp()
-    if (!$db) throw new Error('Firestore bağlantısı yok')
+    const id = String(route.params.id)
 
-    const productId = String(route.params.id)
-    console.log('Route ID:', productId)
-    const snap = await getDoc(doc($db, 'products', productId))
-
-    if (!snap.exists()) throw new Error('Ürün bulunamadı')
-
-    product.value = {
-      id: snap.id,
-      ...(snap.data() as Omit<Product, 'id'>)
+    // 🔴 EN KRİTİK KISIM
+    if (productStore.products.length === 0) {
+      await productStore.fetchProducts()
     }
+
+    const found = productStore.products.find(p => p.id === id)
+
+    if (!found) {
+      throw new Error('Ürün bulunamadı')
+    }
+
+    product.value = found
   } catch (e: any) {
     error.value = e.message || 'Bir hata oluştu'
   } finally {
@@ -38,6 +38,7 @@ onMounted(async () => {
   }
 })
 </script>
+
 
 <template>
   <div style="padding: 24px">

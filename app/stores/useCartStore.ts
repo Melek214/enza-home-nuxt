@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { Product } from '~/types/Product'
+import type { Product } from '@/types/Product'
 
 interface CartItem {
   product: Product

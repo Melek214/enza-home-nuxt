@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { useCategoryStore } from '../stores/useCategoryStore'
+import { useCategoryStore } from '@/stores/useCategoryStore'
 
 const categoryStore = useCategoryStore()
 
