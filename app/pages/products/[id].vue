@@ -5,7 +5,10 @@ import type { Product } from '@/types/Product'
 import { useProductStore } from '@/stores/useProductStore'
 import { useCartStore } from '@/stores/useCartStore'
 
-definePageMeta({ ssr: false })
+definePageMeta({ 
+  layout: 'plain',
+  ssr: false
+ })
 
 const route = useRoute()
 const productStore = useProductStore()
@@ -36,18 +39,35 @@ onMounted(async () => {
   } finally {
     loading.value = false
   }
+
 })
+
+  // SEPETE EKLEME FONKSİYONU
+  const addToCart = () => {
+    if (!product.value) return
+    cartStore.addToCart(product.value)
+  }
+
 </script>
 
 
 <template>
-  <div style="padding: 24px">
+    <div style="padding: 24px">
+    <!-- TEST -->
+      <h2 style="color: red">TEST BUTON</h2>
+
+      <button style="background:red;color:white">
+      BEN BURADAYIM
+      </button>
+
+    <!-- DURUM -->
     <div v-if="loading">Yükleniyor...</div>
 
     <div v-else-if="error">
       <p style="color: red">{{ error }}</p>
     </div>
 
+    <!-- ÜRÜN -->
     <div v-else-if="product">
       <h1>{{ product.name }}</h1>
 
@@ -68,13 +88,17 @@ onMounted(async () => {
         <b>Stok:</b> {{ product.stock }}
       </p>
 
-      <button 
-        style="margin-top: 16px"
-        :disabled="product.stock === 0"
-        @click="product && cartStore.addToCart(product)"     
+      <!-- SEPETE EKLE -->
+      <button
+        style="margin-top: 16px;background:red; color:white; position:relative; z-index:9999"
+        @click="addToCart"
       >
-        Sepete Ekle 
+        Sepete Ekle
       </button>
+
+      <div style="margin-top: 8px">
+        <NuxtLink to="/cart">Sepete Git</NuxtLink>
+      </div>
     </div>
   </div>
 </template>
